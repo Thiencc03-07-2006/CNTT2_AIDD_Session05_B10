@@ -1,0 +1,13 @@
+# AGENTS.md
+- Fetch rooms and bookings from `/api/rooms` and `/api/bookings`; never use hardcoded mock data.
+- Reuse existing `/api/rooms` and `/api/bookings` endpoints; do not add duplicate APIs or alter `server/db.js` unless required.
+- Register new screens in `src/main.jsx` using `TITLES` and `.app-nav .nav-btn` buttons without adding router packages.
+- Reuse CSS tokens and classes in `src/styles.css` (`.booking-card`, `.empty-state`, `.status-text`, `.error-text`, `.btn-primary`, `.btn-secondary`).
+- Format dates as `Thứ ..., DD/MM` (matching `MyBookings.jsx`) and time ranges as `HH:mm–HH:mm`.
+- Exclude cancelled bookings (`cancelled_at` non-null) and never display them as active.
+- Sort displayed bookings ascending by `date` (`YYYY-MM-DD`), then ascending by `startTime` (`HH:mm`).
+- Render explicit loading (`.status-text`), error (`.error-text`), and empty (`.empty-state`) states for every API-backed view.
+- Keep read-only views free of edit/cancel controls and mutation requests (`POST`/`PATCH`/`DELETE`).
+- Preserve existing behavior, API calls, and layout of `Rooms`, `BookingForm`, and `MyBookings`.
+- Extract pure filtering/sorting/formatting helpers and cover them plus API/empty/error cases with `node --test` tests.
+- Run `npm run build` and `node --test` after final edits and verify both pass with zero errors.
