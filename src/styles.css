@@ -261,7 +261,8 @@ select {
   width: 100%;
 }
 
-.schedule-selector {
+.schedule-selector,
+.bookings-search {
   background: #ffffff;
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -269,6 +270,7 @@ select {
   margin-bottom: 16px;
 }
 
-.schedule-selector label {
+.schedule-selector label,
+.bookings-search label {
   margin-bottom: 0;
 }

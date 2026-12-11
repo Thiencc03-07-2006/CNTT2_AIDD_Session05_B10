@@ -1,15 +1,5 @@
 import {useEffect, useState} from 'react';
-
-const WEEKDAYS = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
-
-function formatDate(isoDate) {
-  const [year, month, day] = isoDate.split('-').map(Number);
-  const date = new Date(year, month - 1, day);
-  const weekday = WEEKDAYS[date.getDay()];
-  const dd = String(day).padStart(2, '0');
-  const mm = String(month).padStart(2, '0');
-  return `${weekday}, ${dd}/${mm}`;
-}
+import {filterBookingsByTitle, formatDate} from './myBookingsUtils.js';
 
 export default function MyBookings({onBookRoom}) {
   const [bookings, setBookings] = useState([]);
@@ -22,6 +12,7 @@ export default function MyBookings({onBookRoom}) {
   const [editStartTime, setEditStartTime] = useState('');
   const [editEndTime, setEditEndTime] = useState('');
   const [editError, setEditError] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -117,6 +108,8 @@ export default function MyBookings({onBookRoom}) {
     return <p className="status-text">Đang tải lịch đặt phòng...</p>;
   }
 
+  const filteredBookings = filterBookingsByTitle(bookings, searchQuery);
+
   return (
     <section className="my-bookings">
       {error && <p className="error-text">{error}</p>}
@@ -128,8 +121,25 @@ export default function MyBookings({onBookRoom}) {
           </button>
         </div>
       ) : (
-        <div className="booking-list">
-          {bookings.map((booking) => {
+        <>
+          <div className="bookings-search">
+            <label>
+              Tìm theo nội dung
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
+                placeholder="Nhập nội dung cuộc họp..."
+              />
+            </label>
+          </div>
+          {filteredBookings.length === 0 ? (
+            <div className="empty-state">
+              <p>Không tìm thấy lịch phù hợp</p>
+            </div>
+          ) : (
+            <div className="booking-list">
+              {filteredBookings.map((booking) => {
             const isEditing = editingId === booking.id;
             const isConfirming = confirmingId === booking.id;
 
@@ -226,9 +236,11 @@ export default function MyBookings({onBookRoom}) {
                   </form>
                 )}
               </article>
-            );
-          })}
-        </div>
+              );
+              })}
+            </div>
+          )}
+        </>
       )}
     </section>
   );
